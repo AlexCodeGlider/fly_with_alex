@@ -17,7 +17,7 @@ const PROFILE = {
   email: "fly@yourdomain.com",
   heroCTA: "Schedule Your Discovery Flight",
   about:
-   "I’m a Certified Flight Instructor based in Los Angeles, dedicated to helping future pilots turn their dreams into professional flying careers. My mission is to make quality flight training accessible, affordable, and goal-driven. With access to my own Piper Cherokee PA-28 trainer, I provide high-quality instruction at the lowest rate in the area—without the overhead of big flight schools. Whether you’re starting from zero or advancing toward your commercial or CFI certificate, I’ll help you train smarter, fly safer, and reach your aviation goals faster through a proven, career-focused training path.",
+   "I’m a Certified Flight Instructor based in Los Angeles, dedicated to helping future pilots turn their dreams into professional flying careers. My mission is to make quality flight training accessible, affordable, and goal-driven.",
   benefits:
     "Get the skills, confidence, and mentorship you need to launch your aviation career—without breaking the bank. Train in my privately owned Piper Cherokee PA-28, the most affordable and efficient trainer in the Los Angeles area. With personalized instruction, flexible scheduling, and a clear path from Private Pilot through Commercial and CFI certification, you’ll save time and money while building a strong foundation for success. I’ll guide you every step of the way, from your first flight to your first airline interview, in a supportive, safety-first learning environment that puts your goals front and center.",  
   ratings: [
@@ -247,7 +247,7 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
-              Start your pilot journey today and go from zero experience to Certified Flight Instructor in as little as one year.
+              Go from zero to Certified Flight Instructor in as little as one year.
             </h1>
             <p className="mt-5 text-lg text-gray-700 max-w-prose">{PROFILE.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -316,7 +316,7 @@ function FirstSteps() {
     <Section
       id="first-steps"
       title="First Steps: Your Pre‑Solo Roadmap"
-      intro="Save your progress locally with this interactive checklist. Bring questions to our next lesson — we’ll hit obstacles together."
+      intro="Bring questions to our next lesson — we’ll hit obstacles together."
     >
       <div className="grid md:grid-cols-3 gap-4">
         {FIRST_STEPS.map((s, i) => (
@@ -531,7 +531,7 @@ export default function CFISite() {
           </div>
           <div className="rounded-3xl border p-6 bg-white shadow-sm">
             <div className="font-semibold mb-2">Progress You Can See</div>
-            <p className="text-gray-700">A clear syllabus, shared notes, and milestone tracking keep you motivated. When you’re ready for solo, you’ll know it — and so will I.</p>
+            <p className="text-gray-700">A clear syllabus, shared notes, and milestone tracking keep you motivated.</p>
           </div>
         </div>
       </Section>
