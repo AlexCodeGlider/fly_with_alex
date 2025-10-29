@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import cockpitLoopMp4 from "./assets/video/cockpit-loop.mp4";
+import heroPoster from "./assets/img/pexels-leah-newhouse-50725-9293262.jpg";
 
 // ---- Helper utils ----
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -190,10 +192,56 @@ function Nav() {
 }
 
 function Hero() {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    // Respect reduced-motion users
+    const prefersReduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const tryPlay = () => {
+      v.play().catch(() => {});
+    };
+    tryPlay();
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) tryPlay();
+        else v.pause();
+      }, { threshold: 0.25 });
+      io.observe(v);
+      return () => io.disconnect();
+    }
+  }, []);
+
   return (
-    <section id="top" className="relative">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sky-50 to-white" />
-      <div className="max-w-6xl mx-auto px-4 pt-20 pb-12">
+  <section id="top" className="relative overflow-hidden">
+      {/* Background video with overlay and mobile/reduced-motion fallback */}
+  <div className="absolute inset-0 z-0">
+        {/* Fallback gradient for mobile */}
+        <div className="md:hidden block w-full h-full bg-gradient-to-b from-sky-50 to-white" />
+
+        {/* Background video (hidden on small screens) */}
+        <video
+          ref={videoRef}
+          className="hidden md:block w-full h-full object-cover motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={heroPoster}
+          aria-hidden="true"
+        >
+          <source src={cockpitLoopMp4} type="video/mp4" />
+        </video>
+
+        {/* Readability overlay */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/25 to-white/80" />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 pt-20 pb-12">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
@@ -210,9 +258,9 @@ function Hero() {
           </div>
           <div className="relative">
             <div className="aspect-video rounded-3xl shadow-lg overflow-hidden border">
-              {/* Replace with a photo of you / cockpit */}
-              <img 
-                src="src/assets/img/pexels-leah-newhouse-50725-9293262.jpg"
+              {/* Keep the image card; it complements the background video */}
+              <img
+                src={heroPoster}
                 alt="Piper cockpit"
                 className="w-full h-full object-cover"
               />
