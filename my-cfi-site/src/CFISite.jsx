@@ -8,46 +8,45 @@ const load = (k, d) => {
 
 // ---- Data (edit me) ----
 const PROFILE = {
-  name: "Alejandro Leda",
-  tagline: "Certified Flight Instructor – Private, Instrument & Commercial",
-  location: "Los Angeles, CA (VNY, SMO, LAX area)",
+  name: "Alex The Pilot",
+  tagline: "Certified Flight Instructor – Private & Commercial",
+  location: "Los Angeles, CA (VNY, WHP, LAX area)",
   phone: "+1 (555) 555‑0123",
   email: "fly@yourdomain.com",
   heroCTA: "Book an Intro Flight",
   about:
-    "I help aspiring pilots build safe habits from day one. My lessons blend scenario‑based training, data‑driven debriefs, and clear milestones so you see progress every flight.",
+    "I help aspiring pilots get from zero to CFI in under a year. My focus is on affordable, safety‑first training that builds real skills and confidence. Whether you’re starting from scratch or need to finish your certificate, I’ll guide you every step of the way.",
+  benefits:
+    "I can help you achieve your pilot goals in the most efficient and affordable way possible. With flexible scheduling, clear milestones, and personalized instruction, you’ll gain the skills and confidence to fly safely and competently.",
   ratings: [
-    "First‑Class Medical",
-    "CFI/CFII (Airplane) — add/adjust as needed",
+    "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
   ],
 };
 
 const AIRPORTS = [
   { code: "VNY", name: "Van Nuys" },
-  { code: "SMO", name: "Santa Monica" },
-  { code: "CMA", name: "Camarillo" },
-  { code: "OXR", name: "Oxnard" },
+  { code: "WHP", name: "Whiteman" },
 ];
 
 const PRICING = [
   {
     title: "Hourly Instruction",
-    price: "$110/hr",
-    items: ["Dual instruction (in your aircraft)", "Syllabus and lesson notes", "Text support between lessons"],
+    price: "$70/hr",
+    items: ["Dual instruction", "Syllabus and lesson notes", "Text support between lessons"],
     footnote: "Aircraft, fuel, and landing fees not included.",
   },
   {
+    title: "Aircraft Rental",
+    price: "$120/hr (incl. fuel)",
+    items: ["Piper Cherokee PA-28-141", "4-seat, fixed gear", "150 HP Lycoming O-320"],
+  },
+  {
     title: "Starter Pack",
-    price: "$599",
+    price: "$499",
     items: ["3 dual lessons (1.0 hr each)", "Post‑flight debrief + homework", "Custom study plan"],
     highlight: true,
     footnote: "Great for brand‑new students.",
-  },
-  {
-    title: "Checkride Prep",
-    price: "$399",
-    items: ["Mock oral (2 hrs)", "Flight profile review (1 hr)", "ACS gap analysis"],
   },
 ];
 
@@ -58,11 +57,11 @@ const FAQS = [
   },
   {
     q: "Do you provide the airplane?",
-    a: "I instruct in your aircraft or we can coordinate a rental through a local club/flight school. Rates vary by aircraft.",
+    a: "Yes, I have a Piper Cherokee hangared at Whiteman Airport and available for rental at $120/hr. I can also work with other rental aircraft if you have a preference.",
   },
   {
     q: "What should I study first?",
-    a: "Start with the PHAK and AFH, and enroll in a reputable online ground school. See the Resources section below.",
+    a: "Start with the Pilot's Handbook of Aeronautical Knowledge (PHAK) and Airplane Flying Handbook (AFH), and enroll in a reputable online ground school. See the Resources section below.",
   },
 ];
 
@@ -198,7 +197,7 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
-              Take off on your pilot journey — with a CFI who treats safety like a habit, not a checkbox.
+              Take off on your pilot journey — with a CFI who can take you from zero to CFI in under a year, in the most affordable way.
             </h1>
             <p className="mt-5 text-lg text-gray-700 max-w-prose">{PROFILE.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -213,8 +212,8 @@ function Hero() {
             <div className="aspect-video rounded-3xl shadow-lg overflow-hidden border">
               {/* Replace with a photo of you / cockpit */}
               <img 
-                src="https://images.unsplash.com/photo-1521043732240-029d92c7f81f?q=80&w=1600&auto=format&fit=crop"
-                alt="Cessna cockpit on climbout"
+                src="src/assets/img/pexels-leah-newhouse-50725-9293262.jpg"
+                alt="Piper cockpit"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -414,14 +413,6 @@ function Contact() {
               ))}
             </div>
           </div>
-          <div className="rounded-3xl border p-6 bg-white shadow-sm">
-            <div className="font-semibold">Office Hours</div>
-            <ul className="text-sm mt-2 text-gray-700 grid gap-1">
-              <li>Mon–Fri: 07:00–19:00</li>
-              <li>Sat–Sun: 08:00–17:00</li>
-              <li>Weather & daylight dependent</li>
-            </ul>
-          </div>
         </div>
       </div>
     </Section>
@@ -482,7 +473,7 @@ export default function CFISite() {
     <main className="font-sans text-gray-900 bg-white">
       <Nav />
       <Hero />
-      <Section id="about" title="Why train with me?" intro={PROFILE.about}>
+      <Section id="about" title="Why train with me?" intro={PROFILE.benefits}>
         <div className="grid md:grid-cols-2 gap-6 items-start">
           <div className="rounded-3xl border p-6 bg-white shadow-sm">
             <div className="font-semibold mb-2">Safety as a Habit</div>
