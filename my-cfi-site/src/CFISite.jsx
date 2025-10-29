@@ -141,7 +141,7 @@ function Section({ id, title, intro, children }) {
 
 function Badge({ children }) {
   return (
-    <span className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-white shadow-sm">
+    <span className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium shadow-sm">
       {children}
     </span>
   );
@@ -234,6 +234,8 @@ function Hero() {
           poster={heroPoster}
           aria-hidden="true"
         >
+          {/* Prefer WebM when available for better compression */}
+          <source src="/video/cockpit-loop.webm" type="video/webm" />
           <source src={cockpitLoopMp4} type="video/mp4" />
         </video>
 
