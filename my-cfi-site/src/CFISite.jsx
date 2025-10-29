@@ -12,14 +12,14 @@ const load = (k, d) => {
 const PROFILE = {
   name: "Alex The Pilot",
   tagline: "Certified Flight Instructor – Private & Commercial",
-  location: "Los Angeles, CA (VNY, WHP, LAX area)",
+  location: "Los Angeles, CA (Van Nuys • Whiteman • LAX Area)",
   phone: "+1 (555) 555‑0123",
   email: "fly@yourdomain.com",
-  heroCTA: "Book an Intro Flight",
+  heroCTA: "Schedule Your Discovery Flight",
   about:
-    "I help aspiring pilots get from zero to CFI in under a year. My focus is on affordable, safety‑first training that builds real skills and confidence. Whether you’re starting from scratch or need to finish your certificate, I’ll guide you every step of the way.",
+   "I’m a Certified Flight Instructor based in Los Angeles, dedicated to helping future pilots turn their dreams into professional flying careers. My mission is to make quality flight training accessible, affordable, and goal-driven. With access to my own Piper Cherokee PA-28 trainer, I provide high-quality instruction at the lowest rate in the area—without the overhead of big flight schools. Whether you’re starting from zero or advancing toward your commercial or CFI certificate, I’ll help you train smarter, fly safer, and reach your aviation goals faster through a proven, career-focused training path.",
   benefits:
-    "I can help you achieve your pilot goals in the most efficient and affordable way possible. With flexible scheduling, clear milestones, and personalized instruction, you’ll gain the skills and confidence to fly safely and competently.",
+    "Get the skills, confidence, and mentorship you need to launch your aviation career—without breaking the bank. Train in my privately owned Piper Cherokee PA-28, the most affordable and efficient trainer in the Los Angeles area. With personalized instruction, flexible scheduling, and a clear path from Private Pilot through Commercial and CFI certification, you’ll save time and money while building a strong foundation for success. I’ll guide you every step of the way, from your first flight to your first airline interview, in a supportive, safety-first learning environment that puts your goals front and center.",  
   ratings: [
     "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
@@ -247,7 +247,7 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
-              Take off on your pilot journey — with a CFI who can take you from zero to CFI in under a year, in the most affordable way.
+              Start your pilot journey today and go from zero experience to Certified Flight Instructor in as little as one year.
             </h1>
             <p className="mt-5 text-lg text-gray-700 max-w-prose">{PROFILE.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
