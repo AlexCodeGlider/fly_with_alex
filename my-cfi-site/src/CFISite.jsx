@@ -245,7 +245,7 @@ function Hero() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-20 pb-12">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
               {PROFILE.tagline}
