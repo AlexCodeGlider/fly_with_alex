@@ -8,73 +8,92 @@ const load = (k, d) => {
   try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; }
 };
 
-// ---- Data ----
+// ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
 const PROFILE = {
-  name: "Alex The Pilot",
-  title: "Certified Flight Instructor – Private & Commercial",
+  name: "Alejandro Leda", // or your real name if you want it public
+  title: "Flight Instructor – Ascent Aviation Academy (VNY)",
   tagline: "Go from zero to Certified Flight Instructor in as little as one year.",
-  location: "Los Angeles, CA (Van Nuys • Whiteman • LAX Area)",
-  phone: "+1 (555) 555‑0123",
-  email: "fly@yourdomain.com",
-  heroCTA: "Schedule Your Discovery Flight",
+  location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
+  phone: "+1 (555) 555-0123", // optional: keep for student comms
+  email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
+  heroCTA: "Train With Me at Ascent",
   about:
-   "I’m a Certified Flight Instructor based in Los Angeles, dedicated to helping future pilots turn their dreams into professional flying careers. My mission is to make quality flight training accessible, affordable, and goal-driven.",
+    "I’m a Certified Flight Instructor at Ascent Aviation Academy in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn how I teach, what to study first, and how to get on my schedule through Ascent.",
   benefits:
-    "Get the skills, confidence, and mentorship you need to launch your aviation career—without breaking the bank. Train in my privately owned Piper Cherokee PA-28, the most affordable and efficient trainer in the Los Angeles area. With personalized instruction, flexible scheduling, and a clear path from Private Pilot through Commercial and CFI certification, you’ll save time and money while building a strong foundation for success. I’ll guide you every step of the way, from your first flight to your first airline interview, in a supportive, safety-first learning environment that puts your goals front and center.",  
+    "What you get with me at Ascent: a clear training roadmap (discovery → pre-solo → solo → checkride), consistent lesson debriefs and study assignments, help setting up IACRA/TSA/medical, and real mentorship toward your long-term goals — whether that’s time building, CFI, or the airlines. Because we train inside Ascent’s fleet and scheduling system, you get properly maintained aircraft, standardized procedures, and an admin team that supports your training pace.",
   ratings: [
     "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
+    "Based at Ascent Aviation Academy, VNY",
   ],
 };
 
 const AIRPORTS = [
-  { code: "VNY", name: "Van Nuys" },
-  { code: "WHP", name: "Whiteman" },
+  { code: "VNY", name: "Van Nuys (Primary training base)" },
+  // Add local SoCal airports you commonly use for cross-countries if you like:
+  // { code: "CMA", name: "Camarillo" },
+  // { code: "SMX", name: "Santa Maria" },
 ];
 
-const PRICING = [
+// Replaced “PRICING” with how to actually book/fly with you at Ascent
+const TRAINING_AT_ASCENT = [
   {
-    title: "Hourly Instruction",
-    price: "$70/hr",
-    items: ["Dual instruction", "Syllabus and lesson notes", "Text support between lessons"],
-    footnote: "Aircraft, fuel, and landing fees not included.",
+    title: "1. New to Ascent?",
+    items: [
+      "Call or visit Ascent Aviation Academy at Van Nuys (VNY)",
+      "Tell them you want to train with Alejandro (CFI)",
+      "Complete school onboarding / student profile",
+    ],
+    footnote: "All billing, aircraft rental, and dispatch are handled by Ascent.",
   },
   {
-    title: "Aircraft Rental",
-    price: "$120/hr (incl. fuel)",
-    items: ["Piper Cherokee PA-28-141", "4-seat, fixed gear", "150 HP Lycoming O-320"],
+    title: "2. Aircraft & Scheduling",
+    items: [
+      "Book aircraft and instructor via Ascent’s Flight Schedule Pro system",
+      "Train in Ascent’s fleet (The largest uniform Piper fleet in California)",
+      "Typical aircraft: Piper Archer II/III, Warrior II/III",
+    ],
   },
   {
-    title: "Starter Pack",
-    price: "$499",
-    items: ["3 dual lessons (1.0 hr each)", "Post‑flight debrief + homework", "Custom study plan"],
+    title: "3. Lesson Format",
+    items: [
+      "Pre-brief (objectives, ACS task, risk management)",
+      "Flight lesson (maneuvers/pattern/cross-country as applicable)",
+      "Post-flight debrief + study/homework assignment",
+    ],
     highlight: true,
-    footnote: "Great for brand‑new students.",
+    footnote: "I track your progress against the ACS and your checkride goals.",
   },
 ];
 
+// Your FAQs can now reference Ascent instead of “my rates”
 const FAQS = [
   {
-    q: "How fast can I solo?",
-    a: "It depends on your study and frequency. Training 2–3x/week, many solo between 12–25 hours. We’ll set honest milestones and track them together.",
+    q: "How do I get on your schedule?",
+    a: "Contact Ascent Aviation Academy at Van Nuys and request to train with Alejandro. Once you’re set up in the school’s system, you’ll be able to book me and an aircraft on the same platform.",
   },
   {
-    q: "Do you provide the airplane?",
-    a: "Yes, I have a Piper Cherokee hangared at Whiteman Airport and available for rental at $120/hr. I can also work with other rental aircraft if you have a preference.",
+    q: "Do you train zero-time students?",
+    a: "Yes. I work with pilots from Day 1 — including TSA/IACRA setup, medical guidance, and getting you into a weekly training rhythm.",
   },
   {
     q: "What should I study first?",
-    a: "Start with the Pilot's Handbook of Aeronautical Knowledge (PHAK) and Airplane Flying Handbook (AFH), and enroll in a reputable online ground school. See the Resources section below.",
+    a: "Start with the Pilot’s Handbook of Aeronautical Knowledge (PHAK) and Airplane Flying Handbook (AFH), and enroll in an online ground school. See the Resources section below.",
+  },
+  {
+    q: "How fast can I solo?",
+    a: "That depends on study habits, frequency (2–3x/week is ideal), and proficiency. Many students solo between 12–25 hours. I’ll give you transparent milestones and we’ll review them often.",
   },
 ];
 
-// Based on your sketch: first‑steps checklist with local persistence
+// Your first-steps checklist is still great — just branded to Ascent
 const FIRST_STEPS = [
   {
-    title: "Confirm TSA/IACRA/Medical",
+    title: "Admin & Eligibility",
     items: [
-      { id: "tsa", label: "TSA FTSP (if non‑US citizen)" },
-      { id: "iacra", label: "Create IACRA account + submit Student Pilot application" },
+      { id: "ascent-onboard", label: "Complete Ascent Academy onboarding" },
+      { id: "tsa", label: "TSA FTSP (if non-US citizen)" },
+      { id: "iacra", label: "Create IACRA account + Student Pilot application" },
       { id: "medical", label: "Schedule Aviation Medical (3rd or 2nd class)" },
     ],
   },
@@ -88,7 +107,7 @@ const FIRST_STEPS = [
   {
     title: "Training Rhythm",
     items: [
-      { id: "schedule", label: "Book 2–3 lessons/week" },
+      { id: "schedule", label: "Book 2–3 lessons/week in Ascent’s system" },
       { id: "wings", label: "Create FAASafety (WINGS) account" },
     ],
   },
@@ -106,8 +125,10 @@ const RESOURCES = [
     group: "Admin & Accounts",
     links: [
       { href: "https://iacra.faa.gov/", label: "IACRA — Create account & student app" },
-      { href: "https://www.fts.tsa.dhs.gov/home", label: "TSA FTSP — Non‑US citizen process" },
+      { href: "https://www.fts.tsa.dhs.gov/home", label: "TSA FTSP — Non-US citizen process" },
       { href: "https://www.faasafety.gov/", label: "FAASafety.gov — WINGS Program" },
+      // optional: add Ascent site as a resource for policies/scheduling
+      { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
     ],
   },
   {
@@ -120,11 +141,12 @@ const RESOURCES = [
   },
 ];
 
+// Slightly reworded to sound like your actual training flow at Ascent
 const TIMELINE = [
-  { phase: "Discovery", items: ["Intro flight", "Learning goals", "Training plan"] },
-  { phase: "Pre‑Solo", items: ["Checklist mastery", "Pattern work", "Normal/crosswind landings", "Stalls & slow flight"] },
-  { phase: "Solo", items: ["Local solo", "Cross‑country training", "Written test passed"] },
-  { phase: "Checkride", items: ["Mock oral", "ACS maneuvers", "Practical test"] },
+  { phase: "Discovery @ Ascent", items: ["Intro/Discovery flight", "Training goals", "School onboarding"] },
+  { phase: "Pre-Solo", items: ["Checklist & flows", "Pattern work", "Normal/crosswind landings", "Stalls & slow flight"] },
+  { phase: "Solo", items: ["Local solo (per instructor approval)", "XC training", "Written test completed"] },
+  { phase: "Checkride Prep", items: ["Mock oral", "ACS maneuvers to standard", "Practical test sign-off"] },
 ];
 
 // ---- Components ----
@@ -164,7 +186,7 @@ function Nav() {
     ["First Steps", "first-steps"],
     ["Training", "training"],
     ["Resources", "resources"],
-    ["Pricing", "pricing"],
+    ["Training at Ascent", "training-at-ascent"],
     ["FAQ", "faq"],
     ["Contact", "contact"],
   ];
@@ -364,21 +386,19 @@ function Resources() {
   );
 }
 
-function Pricing() {
+function TrainingAtAscent() {
   return (
-    <Section id="pricing" title="Simple Pricing" intro="Transparent rates. No surprises. Custom packages on request.">
+    <Section id="training-at-ascent" title="Training at Ascent" intro="Experience top-notch flight training.">
       <div className="grid md:grid-cols-3 gap-4">
-        {PRICING.map((p) => (
-          <div key={p.title} className={`rounded-2xl border p-6 bg-white shadow-sm relative ${p.highlight ? "ring-2" : ""}`}>
-            {p.highlight && <div className="absolute -top-3 right-6 text-xs bg-black text-white px-2 py-1 rounded-full shadow">Popular</div>}
-            <div className="font-semibold text-lg">{p.title}</div>
-            <div className="mt-1 text-3xl font-bold">{p.price}</div>
+        {TRAINING_AT_ASCENT.map((t) => (
+          <div key={t.title} className="rounded-2xl border p-6 bg-white shadow-sm relative">
+            <div className="font-semibold text-lg">{t.title}</div>
             <ul className="mt-4 text-sm grid gap-2 list-disc pl-5">
-              {p.items.map((i) => (
+              {t.items.map((i) => (
                 <li key={i}>{i}</li>
               ))}
             </ul>
-            {p.footnote && <div className="mt-4 text-xs text-gray-600">{p.footnote}</div>}
+            {t.footnote && <div className="mt-4 text-xs text-gray-600">{t.footnote}</div>}
           </div>
         ))}
       </div>
@@ -406,48 +426,7 @@ function FAQ() {
 
 function Contact() {
   return (
-    <Section id="contact" title="Ready to fly?" intro="Tell me about your goals, schedule, and any previous experience. I’ll get right back to you.">
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
-        <form
-          className="rounded-3xl border p-6 bg-white shadow-sm grid gap-4"
-          action="https://formspree.io/f/your-id" method="POST"
-        >
-          <div>
-            <label className="text-sm">Name</label>
-            <input name="name" required className="mt-1 w-full border rounded-xl p-3" />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-sm">Email</label>
-              <input type="email" name="email" required className="mt-1 w-full border rounded-xl p-3" />
-            </div>
-            <div>
-              <label className="text-sm">Phone</label>
-              <input name="phone" className="mt-1 w-full border rounded-xl p-3" />
-            </div>
-          </div>
-          <div>
-            <label className="text-sm">Message</label>
-            <textarea name="message" rows={4} className="mt-1 w-full border rounded-xl p-3" placeholder="I’d like to book an intro flight…" />
-          </div>
-          <button className="px-5 py-3 rounded-xl shadow hover:shadow-md transition text-white bg-black" type="submit">Send</button>
-          <p className="text-xs text-gray-500">Prefer direct? Email {PROFILE.email} or call {PROFILE.phone}.</p>
-        </form>
-        <div className="grid gap-5">
-          <div className="rounded-3xl border p-6 bg-white shadow-sm">
-            <div className="font-semibold">Where I fly</div>
-            <p className="text-gray-700 mt-2">Primary training out of Van Nuys with options across the LA basin. We can also plan cross‑countries to coastal airports as training milestones.</p>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              {AIRPORTS.map((a) => (
-                <div key={a.code} className="rounded-2xl border p-3 shadow-sm">
-                  <div className="font-semibold">{a.name}</div>
-                  <div className="text-gray-600">{a.code}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+    <Section id="contact" title="Ready to fly?" intro="Contact Ascent Aviation Academy to book your first lesson with me.">
     </Section>
   );
 }
@@ -510,7 +489,7 @@ export default function CFISite() {
         <div className="grid md:grid-cols-2 gap-6 items-start">
           <div className="rounded-3xl border p-6 bg-white shadow-sm">
             <div className="font-semibold mb-2">Safety as a Habit</div>
-            <p className="text-gray-700">We build risk management into every lesson using practical 3P/5P flows and short debriefs. You’ll leave each flight knowing what to keep, fix, and try next.</p>
+            <p className="text-gray-700">We build risk management into every lesson using practical flows and short debriefs. You’ll leave each flight knowing what to keep, fix, and try next.</p>
           </div>
           <div className="rounded-3xl border p-6 bg-white shadow-sm">
             <div className="font-semibold mb-2">Progress You Can See</div>
@@ -522,7 +501,7 @@ export default function CFISite() {
       <FirstSteps />
       <Training />
       <Resources />
-      <Pricing />
+      <TrainingAtAscent />
       <FAQ />
       <Contact />
       <Footer />
