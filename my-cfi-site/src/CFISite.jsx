@@ -8,10 +8,11 @@ const load = (k, d) => {
   try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; }
 };
 
-// ---- Data (edit me) ----
+// ---- Data ----
 const PROFILE = {
   name: "Alex The Pilot",
-  tagline: "Certified Flight Instructor – Private & Commercial",
+  title: "Certified Flight Instructor – Private & Commercial",
+  tagline: "Go from zero to Certified Flight Instructor in as little as one year.",
   location: "Los Angeles, CA (Van Nuys • Whiteman • LAX Area)",
   phone: "+1 (555) 555‑0123",
   email: "fly@yourdomain.com",
@@ -247,7 +248,7 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
-              Go from zero to Certified Flight Instructor in as little as one year.
+              {PROFILE.tagline}
             </h1>
             <p className="mt-5 text-lg text-gray-700 max-w-prose">{PROFILE.about}</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -257,24 +258,6 @@ function Hero() {
               <Badge>{PROFILE.location}</Badge>
             </div>
             <CTAButtons />
-          </div>
-          <div className="relative">
-            <div className="aspect-video rounded-3xl shadow-lg overflow-hidden border">
-              {/* Keep the image card; it complements the background video */}
-              <img
-                src={heroPoster}
-                alt="Piper cockpit"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              {AIRPORTS.map((a) => (
-                <div key={a.code} className="rounded-2xl border p-3 shadow-sm">
-                  <div className="font-semibold">{a.name}</div>
-                  <div className="text-gray-600">{a.code}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>
@@ -475,7 +458,7 @@ function Footer() {
       <div className="max-w-6xl mx-auto px-4 text-sm text-gray-600 grid md:grid-cols-3 gap-6 items-center">
         <div>
           <div className="font-semibold">{PROFILE.name}</div>
-          <div>{PROFILE.tagline}</div>
+          <div>{PROFILE.title}</div>
         </div>
         <div className="md:text-center">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</div>
         <div className="md:text-right">
@@ -509,7 +492,7 @@ export default function CFISite() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: PROFILE.name,
-    description: PROFILE.tagline,
+    description: PROFILE.title,
     areaServed: PROFILE.location,
     email: PROFILE.email,
     telephone: PROFILE.phone,
