@@ -8,19 +8,29 @@ const load = (k, d) => {
   try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; }
 };
 
+// Small helper to render the Ascent name as a link in rendered text
+const ASCENT_NAME = "Ascent Aviation Academy";
+const ASCENT_URL = "https://ascentaviationacademy.com/";
+function linkAscent(text) {
+  if (!text || typeof text !== "string") return text;
+  if (!text.includes(ASCENT_NAME)) return text;
+  const parts = text.split(ASCENT_NAME);
+  return parts.flatMap((p, i) => (i < parts.length - 1 ? [p, <a key={i} href={ASCENT_URL} target="_blank" rel="noreferrer" className="underline">{ASCENT_NAME}</a>] : [p]));
+}
+
 // ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
 const PROFILE = {
   name: "Alejandro Leda", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
-  tagline: "Go from zero to Certified Flight Instructor in as little as one year.",
+  tagline: "GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
   email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
   heroCTA: "Train With Me at Ascent",
   about:
-    "I’m a Certified Flight Instructor at Ascent Aviation Academy in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn how I teach, what to study first, and how to get on my schedule through Ascent.",
+    "I’m a Certified Flight Instructor at Ascent Aviation Academy in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
   benefits:
-    "What you get with me at Ascent: a clear training roadmap (discovery → pre-solo → solo → checkride), consistent lesson debriefs and study assignments, help setting up IACRA/TSA/medical, and real mentorship toward your long-term goals — whether that’s time building, CFI, or the airlines. Because we train inside Ascent’s fleet and scheduling system, you get properly maintained aircraft, standardized procedures, and an admin team that supports your training pace.",
+    "What you get with me at Ascent: a clear training roadmap (discovery → pre-solo → solo → checkride), consistent lesson debriefs and study assignments, help setting up IACRA/TSA/medical, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improve your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get properly maintained aircraft, standardized procedures, and an admin team that supports your training pace.",
   ratings: [
     "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
@@ -272,10 +282,10 @@ function Hero() {
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
               {PROFILE.tagline}
             </h1>
-            <p className="mt-5 text-lg text-gray-700 max-w-prose">{PROFILE.about}</p>
+            <p className="mt-5 text-lg text-gray-700 max-w-prose">{linkAscent(PROFILE.about)}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {PROFILE.ratings.map((r) => (
-                <Badge key={r}>{r}</Badge>
+                <Badge key={r}>{linkAscent(r)}</Badge>
               ))}
               <Badge>{PROFILE.location}</Badge>
             </div>
@@ -393,9 +403,9 @@ function TrainingAtAscent() {
         {TRAINING_AT_ASCENT.map((t) => (
           <div key={t.title} className="rounded-2xl border p-6 bg-white shadow-sm relative">
             <div className="font-semibold text-lg">{t.title}</div>
-            <ul className="mt-4 text-sm grid gap-2 list-disc pl-5">
+              <ul className="mt-4 text-sm grid gap-2 list-disc pl-5">
               {t.items.map((i) => (
-                <li key={i}>{i}</li>
+                <li key={i}>{linkAscent(i)}</li>
               ))}
             </ul>
             {t.footnote && <div className="mt-4 text-xs text-gray-600">{t.footnote}</div>}
@@ -416,7 +426,7 @@ function FAQ() {
             <button className="w-full text-left font-medium" onClick={() => setOpen(open === i ? null : i)}>
               {f.q}
             </button>
-            {open === i && <p className="mt-2 text-gray-700">{f.a}</p>}
+            {open === i && <p className="mt-2 text-gray-700">{linkAscent(f.a)}</p>}
           </div>
         ))}
       </div>
@@ -426,7 +436,7 @@ function FAQ() {
 
 function Contact() {
   return (
-    <Section id="contact" title="Ready to fly?" intro="Contact Ascent Aviation Academy to book your first lesson with me.">
+    <Section id="contact" title="Ready to fly?" intro={linkAscent("Contact Ascent Aviation Academy to book your first lesson with me.")}>
     </Section>
   );
 }
@@ -437,7 +447,7 @@ function Footer() {
       <div className="max-w-6xl mx-auto px-4 text-sm text-gray-600 grid md:grid-cols-3 gap-6 items-center">
         <div>
           <div className="font-semibold">{PROFILE.name}</div>
-          <div>{PROFILE.title}</div>
+          <div>{linkAscent(PROFILE.title)}</div>
         </div>
         <div className="md:text-center">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</div>
         <div className="md:text-right">
