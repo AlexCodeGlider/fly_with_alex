@@ -8,14 +8,33 @@ const load = (k, d) => {
   try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; }
 };
 
-// Small helper to render the Ascent name as a link in rendered text
+// Small helper to auto-link known phrases (e.g., Ascent, Gold Seal)
 const ASCENT_NAME = "Ascent Aviation Academy";
 const ASCENT_URL = "https://ascentaviationacademy.com/";
-function linkAscent(text) {
-  if (!text || typeof text !== "string") return text;
-  if (!text.includes(ASCENT_NAME)) return text;
-  const parts = text.split(ASCENT_NAME);
-  return parts.flatMap((p, i) => (i < parts.length - 1 ? [p, <a key={i} href={ASCENT_URL} target="_blank" rel="noreferrer" className="underline">{ASCENT_NAME}</a>] : [p]));
+const GOLD_SEAL_NAME = "Gold Seal Ground School";
+const GOLD_SEAL_URL = "https://groundschool.com/";
+
+function linkify(text) {
+  if (text == null) return text;
+  const links = [
+    { label: ASCENT_NAME, href: ASCENT_URL },
+    { label: GOLD_SEAL_NAME, href: GOLD_SEAL_URL },
+  ];
+
+  // Work over an array of nodes so multiple phrases can be linked in one pass
+  let nodes = [text];
+  for (const { label, href } of links) {
+    nodes = nodes.flatMap((node, idx) => {
+      if (typeof node !== "string" || !node.includes(label)) return [node];
+      const parts = node.split(label);
+      return parts.flatMap((p, i) => (
+        i < parts.length - 1
+          ? [p, <a key={`${label}-${idx}-${i}`} href={href} target="_blank" rel="noreferrer" className="underline">{label}</a>]
+          : [p]
+      ));
+    });
+  }
+  return nodes;
 }
 
 // Minimal inline markdown renderer for bold/italics + paragraph/newline handling
@@ -34,24 +53,24 @@ function RichText({ text, inline = false }) {
     let m;
     while ((m = regex.exec(s)) !== null) {
       const before = s.slice(idx, m.index);
-      if (before) out.push(...[].concat(linkAscent(before)));
+  if (before) out.push(...[].concat(linkify(before)));
 
       const token = m[0];
       if (token.startsWith("**")) {
         const inner = token.slice(2, -2);
         out.push(
-          <strong key={`b-${m.index}`}>{[].concat(linkAscent(inner))}</strong>
+          <strong key={`b-${m.index}`}>{[].concat(linkify(inner))}</strong>
         );
       } else if (token.startsWith("*")) {
         const inner = token.slice(1, -1);
         out.push(
-          <em key={`i-${m.index}`}>{[].concat(linkAscent(inner))}</em>
+          <em key={`i-${m.index}`}>{[].concat(linkify(inner))}</em>
         );
       }
       idx = m.index + token.length;
     }
     const tail = s.slice(idx);
-    if (tail) out.push(...[].concat(linkAscent(tail)));
+    if (tail) out.push(...[].concat(linkify(tail)));
     return out;
   };
 
@@ -76,15 +95,15 @@ function RichText({ text, inline = false }) {
 
 // ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
 const PROFILE = {
-  name: "Alejandro Leda", // or your real name if you want it public
+  name: "Alejandro Leda - CFI", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
-  tagline: "GO FROM ZERO TO **CFI** IN AS LITTLE AS **ONE YEAR**",
+  tagline: "**GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR**",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
   email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
   heroCTA: "Train With Me at Ascent",
   about:
-    "I’m a Certified Flight Instructor at Ascent Aviation Academy in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
+    "I’m a Certified Flight Instructor at **Ascent Aviation Academy** in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
   benefits:
     "What you get with me at Ascent: a **clear training roadmap** (discovery → pre-solo → solo → checkride), **consistent lesson debriefs** and *study assignments*, **help setting up IACRA/TSA/medical**, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, **standardized procedures**, and an admin team that supports your training pace.",
   ratings: [
@@ -152,7 +171,7 @@ const FAQS = [
   },
   {
     q: "What should I study first?",
-    a: "Start with the *Pilot’s Handbook of Aeronautical Knowledge (PHAK)* and *Airplane Flying Handbook (AFH)*, and enroll in an *online ground school*. See the Resources section below.",
+    a: "Start with the *Pilot’s Handbook of Aeronautical Knowledge (PHAK)* and *Airplane Flying Handbook (AFH)*, and enroll in *Gold Seal Ground School*. See the Resources section below.",
   },
   {
     q: "How fast can I solo?",
@@ -174,7 +193,7 @@ const FIRST_STEPS = [
   {
     title: "Enroll in Ground School",
     items: [
-      { id: "groundschool", label: "Pick an *online course* (Sporty’s, Pilot Institute, etc.)" },
+      { id: "groundschool", label: "Enroll in Gold Seal Ground School and add me as your instructor" },
       { id: "studyplan", label: "Adopt a weekly *study plan* (3×60 min)" },
     ],
   },
@@ -201,6 +220,7 @@ const RESOURCES = [
       { href: "https://iacra.faa.gov/", label: "IACRA — Create account & student app" },
       { href: "https://www.fts.tsa.dhs.gov/home", label: "TSA FTSP — Non-US citizen process" },
       { href: "https://www.faasafety.gov/", label: "FAASafety.gov — WINGS Program" },
+      { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
       // optional: add Ascent site as a resource for policies/scheduling
       { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
     ],
@@ -217,10 +237,10 @@ const RESOURCES = [
 
 // Slightly reworded to sound like your actual training flow at Ascent
 const TIMELINE = [
-  { phase: "Discovery @ Ascent", items: ["*Intro/Discovery flight*", "**Training goals**", "*School onboarding*"] },
-  { phase: "Pre-Solo", items: ["**Checklist & flows**", "**Pattern work**", "*Normal/crosswind landings*", "*Stalls & slow flight*"] },
-  { phase: "Solo", items: ["**Local solo** (per instructor approval)", "*XC training*", "**Written test completed**"] },
-  { phase: "Checkride Prep", items: ["*Mock oral*", "**ACS maneuvers to standard**", "**Practical test sign-off**"] },
+  { phase: "Discovery @ Ascent", items: ["Intro/Discovery flight", "Training goals", "School onboarding"] },
+  { phase: "Pre-Solo", items: ["Checklist & flows", "Pattern work", "Normal/crosswind landings", "Stalls & slow flight"] },
+  { phase: "Solo", items: ["Local solo (per instructor approval)", "XC training", "Written test completed"] },
+  { phase: "Checkride Prep", items: ["Mock oral", "ACS maneuvers to standard", "Practical test sign-off"] },
 ];
 
 // ---- Components ----
