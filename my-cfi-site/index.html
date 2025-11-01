@@ -2,12 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fly with Alejandro @ Ascent Aviation Academy</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Default title/description; per-page overrides are provided by Vike documentProps -->
+    <title>Fly with Alejandro — CFI @ Ascent Aviation Academy</title>
+    <meta name="description" content="Certified Flight Instructor at Ascent Aviation Academy (KVNY). Book lessons, see resources, and start training in Los Angeles." />
+    <!-- Open Graph defaults (can be refined per page later) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fly with Alejandro — CFI @ Ascent Aviation Academy" />
+    <meta property="og:description" content="Train with a Certified Flight Instructor at Ascent Aviation Academy (KVNY)." />
+    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:image" content="https://your-domain.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="page-view"></div>
+    <script type="module">
+      import 'vike/client'
+    </script>
   </body>
-</html>
+  </html>
