@@ -18,6 +18,54 @@ function linkAscent(text) {
   return parts.flatMap((p, i) => (i < parts.length - 1 ? [p, <a key={i} href={ASCENT_URL} target="_blank" rel="noreferrer" className="underline">{ASCENT_NAME}</a>] : [p]));
 }
 
+// Minimal inline markdown renderer for bold/italics + paragraph/newline handling
+// Supported:
+// - **bold** and *italic*
+// - Preserves single/multiple spaces and newlines via CSS (whitespace-pre-wrap)
+// - Splits paragraphs by blank lines
+function RichText({ text }) {
+  if (!text) return null;
+  const paragraphs = String(text).trim().split(/\n\s*\n/);
+
+  const renderInline = (s) => {
+    const out = [];
+    let idx = 0;
+    const regex = /(\*\*.+?\*\*|\*.+?\*)/g; // minimal: **bold** or *italic*
+    let m;
+    while ((m = regex.exec(s)) !== null) {
+      const before = s.slice(idx, m.index);
+      if (before) out.push(...[].concat(linkAscent(before)));
+
+      const token = m[0];
+      if (token.startsWith("**")) {
+        const inner = token.slice(2, -2);
+        out.push(
+          <strong key={`b-${m.index}`}>{[].concat(linkAscent(inner))}</strong>
+        );
+      } else if (token.startsWith("*")) {
+        const inner = token.slice(1, -1);
+        out.push(
+          <em key={`i-${m.index}`}>{[].concat(linkAscent(inner))}</em>
+        );
+      }
+      idx = m.index + token.length;
+    }
+    const tail = s.slice(idx);
+    if (tail) out.push(...[].concat(linkAscent(tail)));
+    return out;
+  };
+
+  return (
+    <>
+      {paragraphs.map((p, i) => (
+        <p key={i} className={i < paragraphs.length - 1 ? "mb-4" : undefined}>
+          {renderInline(p)}
+        </p>
+      ))}
+    </>
+  );
+}
+
 // ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
 const PROFILE = {
   name: "Alejandro Leda", // or your real name if you want it public
@@ -37,6 +85,14 @@ const PROFILE = {
     "Based at Ascent Aviation Academy, VNY",
   ],
 };
+
+const ABOUT_ME = `Aviation has been a lifelong passion of mine. From an early age, I was fascinated by the mechanics and freedom of human flight — a curiosity that evolved into a calling over the past fifteen years. My aviation journey began in the world of soaring, flying gliders across **Argentina**, **France**, and several states in the **United States**. Those early experiences taught me the purest form of flight: energy management, precision, and the value of planning ahead.
+
+In **2024**, I joined **Ascent Aviation Academy** at **Van Nuys Airport (KVNY)** to pursue my airplane ratings, completing my **Private**, **Instrument**, and **Commercial** certificates — and ultimately earning my **Certified Flight Instructor (CFI)** certificate — in under a year. This immersive experience deepened not only my technical proficiency but also my appreciation for the structured, safety-driven approach that Ascent embodies.
+
+I bring a **detail-oriented and procedural mindset** to every flight. Whether it’s a preflight briefing or a complex cross-country lesson, I emphasize understanding *why* each step matters. My students learn to think like pilots early on — developing judgment, precision, and confidence in real-world flying.
+
+Above all, my goal as an instructor is to help each student achieve their aviation dreams in the most **efficient, effective, and enjoyable** way possible. I believe that learning to fly should be as rewarding as it is challenging, and I strive to make every lesson a blend of professionalism, curiosity, and fun.`;
 
 const AIRPORTS = [
   { code: "VNY", name: "Van Nuys (Primary training base)" },
@@ -165,7 +221,11 @@ function Section({ id, title, intro, children }) {
     <section id={id} className="scroll-mt-24 py-16" aria-labelledby={`${id}-title`}>
       <div className="max-w-6xl mx-auto px-4">
         <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h2>
-        {intro && <p className="text-lg text-gray-600 mb-8">{intro}</p>}
+        {intro && (
+          <div className="text-lg text-gray-600 mb-8 whitespace-pre-wrap">
+            {typeof intro === "string" ? <RichText text={intro} /> : intro}
+          </div>
+        )}
         {children}
       </div>
     </section>
@@ -436,7 +496,8 @@ function FAQ() {
 
 function Contact() {
   return (
-    <Section id="contact" title="Ready to fly?" intro={linkAscent("Contact Ascent Aviation Academy to book your first lesson with me.")}>
+    // Pass raw string so Section handles formatting and auto-linking internally
+    <Section id="contact" title="Ready to fly?" intro={"Contact Ascent Aviation Academy to book your first lesson with me."}>
     </Section>
   );
 }
@@ -495,7 +556,9 @@ export default function CFISite() {
     <main className="font-sans text-gray-900 bg-white">
       <Nav />
       <Hero />
-      <Section id="about" title="Why train with me?" intro={PROFILE.benefits}>
+  {/* Pass raw string so Section -> RichText can handle markdown + auto-link */}
+  <Section id="about" title="About Me" intro={ABOUT_ME} />
+      <Section id="why-train-with-me" title="Why train with me?" intro={PROFILE.benefits}>
         <div className="grid md:grid-cols-2 gap-6 items-start">
           <div className="rounded-3xl border p-6 bg-white shadow-sm">
             <div className="font-semibold mb-2">Safety as a Habit</div>
