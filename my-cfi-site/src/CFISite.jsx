@@ -23,9 +23,9 @@ function linkAscent(text) {
 // - **bold** and *italic*
 // - Preserves single/multiple spaces and newlines via CSS (whitespace-pre-wrap)
 // - Splits paragraphs by blank lines
-function RichText({ text }) {
-  if (!text) return null;
-  const paragraphs = String(text).trim().split(/\n\s*\n/);
+function RichText({ text, inline = false }) {
+  if (text == null) return null;
+  const str = String(text);
 
   const renderInline = (s) => {
     const out = [];
@@ -55,6 +55,14 @@ function RichText({ text }) {
     return out;
   };
 
+  if (inline) {
+    const lines = str.split("\n");
+    return lines.flatMap((line, i) =>
+      i > 0 ? [<br key={`br-${i}`} />, ...renderInline(line)] : renderInline(line)
+    );
+  }
+
+  const paragraphs = str.trim().split(/\n\s*\n/);
   return (
     <>
       {paragraphs.map((p, i) => (
@@ -70,7 +78,7 @@ function RichText({ text }) {
 const PROFILE = {
   name: "Alejandro Leda", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
-  tagline: "GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR",
+  tagline: "GO FROM ZERO TO **CFI** IN AS LITTLE AS **ONE YEAR**",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
   email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
@@ -78,7 +86,7 @@ const PROFILE = {
   about:
     "I’m a Certified Flight Instructor at Ascent Aviation Academy in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and renters who want structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
   benefits:
-    "What you get with me at Ascent: a clear training roadmap (discovery → pre-solo → solo → checkride), consistent lesson debriefs and study assignments, help setting up IACRA/TSA/medical, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improve your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get properly maintained aircraft, standardized procedures, and an admin team that supports your training pace.",
+    "What you get with me at Ascent: a **clear training roadmap** (discovery → pre-solo → solo → checkride), **consistent lesson debriefs** and *study assignments*, **help setting up IACRA/TSA/medical**, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, **standardized procedures**, and an admin team that supports your training pace.",
   ratings: [
     "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
@@ -115,9 +123,9 @@ const TRAINING_AT_ASCENT = [
   {
     title: "2. Aircraft & Scheduling",
     items: [
-      "Book aircraft and instructor via Ascent’s Flight Schedule Pro system",
-      "Train in Ascent’s fleet (The largest uniform Piper fleet in California)",
-      "Typical aircraft: Piper Archer II/III, Warrior II/III",
+      "Book **aircraft** and **instructor** via Ascent’s *Flight Schedule Pro* system",
+      "Train in Ascent’s fleet (the largest uniform **Piper** fleet in California)",
+      "Typical aircraft: *Piper Archer II/III*, *Warrior II/III*",
     ],
   },
   {
@@ -136,19 +144,19 @@ const TRAINING_AT_ASCENT = [
 const FAQS = [
   {
     q: "How do I get on your schedule?",
-    a: "Contact Ascent Aviation Academy at Van Nuys and request to train with Alejandro. Once you’re set up in the school’s system, you’ll be able to book me and an aircraft on the same platform.",
+    a: "Contact Ascent Aviation Academy at Van Nuys and **request to train with Alejandro**. Once you’re set up in the school’s *system*, you’ll be able to book me and an aircraft on the same platform.",
   },
   {
     q: "Do you train zero-time students?",
-    a: "Yes. I work with pilots from Day 1 — including TSA/IACRA setup, medical guidance, and getting you into a weekly training rhythm.",
+    a: "Yes. I work with pilots from **Day 1** — including *TSA/IACRA* setup, *medical* guidance, and getting you into a weekly training rhythm.",
   },
   {
     q: "What should I study first?",
-    a: "Start with the Pilot’s Handbook of Aeronautical Knowledge (PHAK) and Airplane Flying Handbook (AFH), and enroll in an online ground school. See the Resources section below.",
+    a: "Start with the *Pilot’s Handbook of Aeronautical Knowledge (PHAK)* and *Airplane Flying Handbook (AFH)*, and enroll in an *online ground school*. See the Resources section below.",
   },
   {
     q: "How fast can I solo?",
-    a: "That depends on study habits, frequency (2–3x/week is ideal), and proficiency. Many students solo between 12–25 hours. I’ll give you transparent milestones and we’ll review them often.",
+    a: "That depends on study habits, frequency (*2–3x/week* is ideal), and proficiency. Many students solo between **12–25 hours**. I’ll give you transparent milestones and we’ll review them often.",
   },
 ];
 
@@ -158,23 +166,23 @@ const FIRST_STEPS = [
     title: "Admin & Eligibility",
     items: [
       { id: "ascent-onboard", label: "Complete Ascent Academy onboarding" },
-      { id: "tsa", label: "TSA FTSP (if non-US citizen)" },
-      { id: "iacra", label: "Create IACRA account + Student Pilot application" },
-      { id: "medical", label: "Schedule Aviation Medical (3rd or 2nd class)" },
+      { id: "tsa", label: "*TSA FTSP* (if non-US citizen)" },
+      { id: "iacra", label: "Create *IACRA* account + Student Pilot application" },
+      { id: "medical", label: "Schedule *Aviation Medical* (3rd or 2nd class)" },
     ],
   },
   {
     title: "Enroll in Ground School",
     items: [
-      { id: "groundschool", label: "Pick an online course (Sporty’s, Pilot Institute, etc.)" },
-      { id: "studyplan", label: "Adopt a weekly study plan (3×60 min)" },
+      { id: "groundschool", label: "Pick an *online course* (Sporty’s, Pilot Institute, etc.)" },
+      { id: "studyplan", label: "Adopt a weekly *study plan* (3×60 min)" },
     ],
   },
   {
     title: "Training Rhythm",
     items: [
-      { id: "schedule", label: "Book 2–3 lessons/week in Ascent’s system" },
-      { id: "wings", label: "Create FAASafety (WINGS) account" },
+      { id: "schedule", label: "Book *2–3 lessons/week* in Ascent’s system" },
+      { id: "wings", label: "Create FAASafety (*WINGS*) account" },
     ],
   },
 ];
@@ -209,10 +217,10 @@ const RESOURCES = [
 
 // Slightly reworded to sound like your actual training flow at Ascent
 const TIMELINE = [
-  { phase: "Discovery @ Ascent", items: ["Intro/Discovery flight", "Training goals", "School onboarding"] },
-  { phase: "Pre-Solo", items: ["Checklist & flows", "Pattern work", "Normal/crosswind landings", "Stalls & slow flight"] },
-  { phase: "Solo", items: ["Local solo (per instructor approval)", "XC training", "Written test completed"] },
-  { phase: "Checkride Prep", items: ["Mock oral", "ACS maneuvers to standard", "Practical test sign-off"] },
+  { phase: "Discovery @ Ascent", items: ["*Intro/Discovery flight*", "**Training goals**", "*School onboarding*"] },
+  { phase: "Pre-Solo", items: ["**Checklist & flows**", "**Pattern work**", "*Normal/crosswind landings*", "*Stalls & slow flight*"] },
+  { phase: "Solo", items: ["**Local solo** (per instructor approval)", "*XC training*", "**Written test completed**"] },
+  { phase: "Checkride Prep", items: ["*Mock oral*", "**ACS maneuvers to standard**", "**Practical test sign-off**"] },
 ];
 
 // ---- Components ----
@@ -340,12 +348,14 @@ function Hero() {
         <div className="grid grid-cols-1 gap-10 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
-              {PROFILE.tagline}
+              <RichText text={PROFILE.tagline} inline />
             </h1>
-            <p className="mt-5 text-lg text-gray-700 max-w-prose">{linkAscent(PROFILE.about)}</p>
+            <div className="mt-5 text-lg text-gray-700 max-w-prose">
+              <RichText text={PROFILE.about} />
+            </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {PROFILE.ratings.map((r) => (
-                <Badge key={r}>{linkAscent(r)}</Badge>
+                <Badge key={r}><RichText text={r} inline /></Badge>
               ))}
               <Badge>{PROFILE.location}</Badge>
             </div>
@@ -374,7 +384,7 @@ function ChecklistCard({ sectionKey, title, items }) {
               className="mt-1"
             />
             <label htmlFor={`${sectionKey}-${it.id}`} className="cursor-pointer select-none">
-              {it.label}
+              <RichText text={it.label} inline />
             </label>
           </li>
         ))}
@@ -414,7 +424,7 @@ function Training() {
             <div className="font-semibold mb-2">{t.phase}</div>
             <ul className="text-sm text-gray-700 list-disc pl-5 space-y-1">
               {t.items.map((i) => (
-                <li key={i}>{i}</li>
+                <li key={i}><RichText text={i} inline /></li>
               ))}
             </ul>
           </div>
@@ -465,7 +475,7 @@ function TrainingAtAscent() {
             <div className="font-semibold text-lg">{t.title}</div>
               <ul className="mt-4 text-sm grid gap-2 list-disc pl-5">
               {t.items.map((i) => (
-                <li key={i}>{linkAscent(i)}</li>
+                <li key={i}><RichText text={i} inline /></li>
               ))}
             </ul>
             {t.footnote && <div className="mt-4 text-xs text-gray-600">{t.footnote}</div>}
@@ -486,7 +496,11 @@ function FAQ() {
             <button className="w-full text-left font-medium" onClick={() => setOpen(open === i ? null : i)}>
               {f.q}
             </button>
-            {open === i && <p className="mt-2 text-gray-700">{linkAscent(f.a)}</p>}
+            {open === i && (
+              <div className="mt-2 text-gray-700">
+                <RichText text={f.a} />
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -508,7 +522,7 @@ function Footer() {
       <div className="max-w-6xl mx-auto px-4 text-sm text-gray-600 grid md:grid-cols-3 gap-6 items-center">
         <div>
           <div className="font-semibold">{PROFILE.name}</div>
-          <div>{linkAscent(PROFILE.title)}</div>
+          <div><RichText text={PROFILE.title} inline /></div>
         </div>
         <div className="md:text-center">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</div>
         <div className="md:text-right">
