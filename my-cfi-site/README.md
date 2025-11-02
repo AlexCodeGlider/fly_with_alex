@@ -1,5 +1,21 @@
 # React + TypeScript + Vite
 
+## SEO/SSG setup (Vike)
+
+This app pre-renders routes to real HTML using Vike.
+
+- Copy `.env.example` to `.env` and set:
+
+  - `VITE_SITE_URL=https://your-domain.com` (no trailing slash)
+
+  Used to generate canonical URLs (and `og:url`) in the `<head>` for all pages.
+
+- Sitemap: generated automatically at build time to `dist/client/sitemap.xml` from the list of pre-rendered routes and `VITE_SITE_URL`.
+- Build: `npm run build` → static HTML emitted in `dist/client/` for `/` and `/cfi/`.
+- Preview locally: `npm run preview`.
+- Deploy: upload `dist/client/` to your static host.
+
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
