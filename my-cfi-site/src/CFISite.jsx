@@ -97,7 +97,7 @@ function RichText({ text, inline = false }) {
 const PROFILE = {
   name: "Alejandro Leda - CFI", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
-  tagline: "**GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR**",
+  tagline: "*GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR*",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
   email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
@@ -367,7 +367,10 @@ function Hero() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-20 pb-12">
         <div className="grid grid-cols-1 gap-10 items-center">
           <div>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
+            <h1 
+              className="text-5xl sm:text-5xl font-extrabold leading-tight uppercase"
+              style={{ letterSpacing: '-0.03em' }}
+            >
               <RichText text={PROFILE.tagline} inline />
             </h1>
             <div className="mt-5 text-lg text-gray-700 max-w-prose">
