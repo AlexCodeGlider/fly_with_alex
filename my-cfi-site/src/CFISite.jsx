@@ -10,6 +10,7 @@ const load = (k, d) => {
 
 // Small helper to auto-link known phrases (e.g., Ascent, Gold Seal)
 const ASCENT_NAME = "Ascent Aviation Academy";
+const ASCENT_ABBR = "Ascent";
 const ASCENT_URL = "https://ascentaviationacademy.com/";
 const GOLD_SEAL_NAME = "Gold Seal Ground School";
 const GOLD_SEAL_URL = "https://groundschool.com/";
@@ -18,6 +19,7 @@ function linkify(text) {
   if (text == null) return text;
   const links = [
     { label: ASCENT_NAME, href: ASCENT_URL },
+    { label: ASCENT_ABBR, href: ASCENT_URL },
     { label: GOLD_SEAL_NAME, href: GOLD_SEAL_URL },
   ];
 
@@ -105,7 +107,7 @@ const PROFILE = {
   about:
     "I’m a Certified Flight Instructor at **Ascent Aviation Academy** in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and anyone who wants structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
   benefits:
-    "What you get with me at Ascent: a **clear training roadmap** (discovery → pre-solo → solo → checkride), **consistent lesson debriefs** and *study assignments*, **help setting up IACRA/TSA/medical**, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, **standardized procedures**, and an admin team that supports your training pace.",
+    "What you get with me at Ascent: a **clear training roadmap** (discovery → pre-solo → solo → checkride), **consistent lesson debriefs** and *study assignments*, **help setting up IACRA/TSA/medical**, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, and **standardized procedures** that supports your training pace.",
   ratings: [
     "CFI (Airplane)",
     "Commercial Pilot – Instrument Rated",
@@ -201,19 +203,12 @@ const FIRST_STEPS = [
     title: "Training Rhythm",
     items: [
       { id: "schedule", label: "Book *2–3 lessons/week* in Ascent’s system" },
-      { id: "wings", label: "Create FAASafety (*WINGS*) account" },
+    { id: "wings", label: <>Create <a href="https://www.faasafety.gov/" target="_blank" rel="noreferrer" className="underline">FAASafety</a> (*WINGS*) account</> },
     ],
   },
 ];
 
 const RESOURCES = [
-  {
-    group: "Core FAA Handbooks",
-    links: [
-      { href: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak", label: "PHAK — Pilot’s Handbook of Aeronautical Knowledge" },
-      { href: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook", label: "AFH — Airplane Flying Handbook" },
-    ],
-  },
   {
     group: "Admin & Accounts",
     links: [
@@ -223,6 +218,13 @@ const RESOURCES = [
       { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
       // optional: add Ascent site as a resource for policies/scheduling
       { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
+    ],
+  },
+  {
+    group: "Core FAA Handbooks",
+    links: [
+      { href: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak", label: "PHAK — Pilot’s Handbook of Aeronautical Knowledge" },
+      { href: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook", label: "AFH — Airplane Flying Handbook" },
     ],
   },
   {
@@ -244,9 +246,9 @@ const TIMELINE = [
 ];
 
 // ---- Components ----
-function Section({ id, title, intro, children }) {
+function Section({ id, title, intro, children, className = "", padding = "py-16" }) {
   return (
-    <section id={id} className="scroll-mt-24 py-16" aria-labelledby={`${id}-title`}>
+    <section id={id} className={`scroll-mt-24 ${padding} ${className}`.trim()} aria-labelledby={`${id}-title`}>
       <div className="max-w-6xl mx-auto px-4">
         <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">{title}</h2>
         {intro && (
@@ -281,10 +283,10 @@ function Nav() {
   const [open, setOpen] = useState(false);
   const links = [
     ["About", "about"],
-    ["First Steps", "first-steps"],
+    ["First Steps", "training-at-ascent"],
     ["Training", "training"],
+    ["Pre-Solo Roadmap", "first-steps"],
     ["Resources", "resources"],
-    ["Training at Ascent", "training-at-ascent"],
     ["FAQ", "faq"],
     ["Contact", "contact"],
   ];
@@ -361,7 +363,7 @@ function Hero() {
         </video>
 
         {/* Readability overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/25 to-white/80" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-white/70 to-white/25" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-20 pb-12">
@@ -373,7 +375,7 @@ function Hero() {
             >
               <RichText text={PROFILE.tagline} inline />
             </h1>
-            <div className="mt-5 text-lg text-gray-700 max-w-prose">
+            <div className="mt-5 text-lg text-gray-500 max-w-4xl">
               <RichText text={PROFILE.about} />
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -407,7 +409,7 @@ function ChecklistCard({ sectionKey, title, items }) {
               className="mt-1"
             />
             <label htmlFor={`${sectionKey}-${it.id}`} className="cursor-pointer select-none">
-              <RichText text={it.label} inline />
+              {typeof it.label === "string" ? <RichText text={it.label} inline /> : it.label}
             </label>
           </li>
         ))}
@@ -423,8 +425,8 @@ function FirstSteps() {
   return (
     <Section
       id="first-steps"
-      title="First Steps: Your Pre‑Solo Roadmap"
-      intro="Bring questions to our next lesson — we’ll hit obstacles together."
+      title="Your Pre‑Solo Roadmap"
+      intro="Bring questions to our next lesson — we’ll overcome obstacles together."
     >
       <div className="grid md:grid-cols-3 gap-4">
         {FIRST_STEPS.map((s, i) => (
@@ -440,7 +442,7 @@ function FirstSteps() {
 
 function Training() {
   return (
-    <Section id="training" title="Training Flow" intro="Clear milestones, fewer surprises. Here’s how we’ll structure your progress.">
+    <Section id="training" title="New Student Training Flow" intro="Clear milestones, fewer surprises. Here’s how we’ll structure your progress.">
       <div className="grid md:grid-cols-4 gap-4">
         {TIMELINE.map((t) => (
           <div key={t.phase} className="rounded-2xl border p-4 bg-white shadow-sm">
@@ -491,7 +493,7 @@ function Resources() {
 
 function TrainingAtAscent() {
   return (
-    <Section id="training-at-ascent" title="Training at Ascent" intro="Experience top-notch flight training.">
+    <Section id="training-at-ascent" title="First Steps at Ascent" intro="Experience top-notch flight training.">
       <div className="grid md:grid-cols-3 gap-4">
         {TRAINING_AT_ASCENT.map((t) => (
           <div key={t.title} className="rounded-2xl border p-6 bg-white shadow-sm relative">
@@ -594,24 +596,24 @@ export default function CFISite() {
       <Nav />
       <Hero />
   {/* Pass raw string so Section -> RichText can handle markdown + auto-link */}
-  <Section id="about" title="About Me" intro={ABOUT_ME} />
-      <Section id="why-train-with-me" title="Why train with me?" intro={PROFILE.benefits}>
-        <div className="grid md:grid-cols-2 gap-6 items-start">
-          <div className="rounded-3xl border p-6 bg-white shadow-sm">
-            <div className="font-semibold mb-2">Safety as a Habit</div>
-            <p className="text-gray-700">We build risk management into every lesson using practical flows and short debriefs. You’ll leave each flight knowing what to keep, fix, and try next.</p>
-          </div>
-          <div className="rounded-3xl border p-6 bg-white shadow-sm">
+  <Section id="about" title="About Me" intro={ABOUT_ME} padding="pt-16 pb-6" />
+      <Section id="why-train-with-me" title="Why train with me?" intro={PROFILE.benefits} padding="pt-6 pb-16">
+        <div className="grid md:grid-cols-2 gap-6 items-stretch">
+          <div className="rounded-3xl border p-6 bg-white shadow-sm flex flex-col h-full">
             <div className="font-semibold mb-2">Progress You Can See</div>
             <p className="text-gray-700">A clear syllabus, shared notes, and milestone tracking keep you motivated.</p>
           </div>
+          <div className="rounded-3xl border p-6 bg-white shadow-sm flex flex-col h-full">
+            <div className="font-semibold mb-2">Safety as a Habit</div>
+            <p className="text-gray-700">We build Aeronautical Decision Making (ADM) into every lesson using practical flows and short debriefs. You’ll leave each flight knowing what to keep, fix, and try next.</p>
+          </div>
         </div>
       </Section>
-
-      <FirstSteps />
-      <Training />
-      <Resources />
       <TrainingAtAscent />
+      <Training />
+      <FirstSteps />
+      <Resources />
+      
       <FAQ />
       <Contact />
       <Footer />
