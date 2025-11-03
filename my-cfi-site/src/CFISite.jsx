@@ -230,8 +230,9 @@ const RESOURCES = [
   {
     group: "Recommended Videos",
     links: [
-      { href: "https://www.youtube.com/watch?v=EKp6rr6TJvU", label: "IACRA Student Pilot Tutorial" },
-      { href: "https://www.youtube.com/watch?v=DvCv2SuKCE8", label: "Cessna 172 — How it works" },
+      { href: "https://www.youtube.com/watch?v=eAIGNjcqRX4", label: "Aircraft Systems - Parts of an Airplane" },
+      { href: "https://youtu.be/PGFqA0HOia0?si=tE6FmTA7ryVRKGMR", label: "Piper Cherokee Preflight" },
+      { href: "https://youtu.be/oQjOxHqBV8Q?si=ZkLFnaLTWLFvxbYV", label: "From the Flight Deck - Van Nuys Airport" },
       { href: "https://www.youtube.com/playlist?list=PLwr4eb5N5Dr6qqVuHy__GMl9ORfcA9YP1", label: "The Secret of Flight — Univ. of Iowa (Lippisch)" },
     ],
   },
