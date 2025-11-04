@@ -107,11 +107,11 @@ const PROFILE = {
   about:
     "I’m a Certified Flight Instructor at **Ascent Aviation Academy** in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and anyone who wants structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
   benefits:
-    "What you get with me at Ascent: a **clear training roadmap** (discovery → pre-solo → solo → checkride), **consistent lesson debriefs** and *study assignments*, **help setting up IACRA/TSA/medical**, and real mentorship toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, and **standardized procedures** that supports your training pace.",
+    "What you get with me at Ascent: a **clear training roadmap**, **consistent lesson debriefs**, and **real mentorship** toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, and the largest **standardized fleet** in California to supports your training pace.",
   ratings: [
-    "CFI (Airplane)",
-    "Commercial Pilot – Instrument Rated",
-    "Based at Ascent Aviation Academy, VNY",
+   // "CFI (Airplane)",
+   // "Commercial Pilot – Instrument Rated",
+    "Based at Ascent Aviation Academy",
   ],
 };
 
@@ -122,13 +122,6 @@ In 2024, I decided to go after a career in aviation full-time and went to  **Asc
 I bring a **detail-oriented** and **procedural mindset** to every flight. Whether it’s a preflight briefing or a complex cross-country lesson, I emphasize understanding *why* each step matters. My students learn to think like pilots early on — developing **judgment**, **precision**, and **confidence** in real-world flying.
 
 Above all, my goal as an instructor is to help each student achieve their aviation dreams in the most **efficient**, **effective**, and **enjoyable** way possible. I believe that learning to fly should be as rewarding as it is challenging, and I strive to make every lesson a blend of **professionalism**, **curiosity**, and **fun**.`;
-
-const AIRPORTS = [
-  { code: "VNY", name: "Van Nuys (Primary training base)" },
-  // Add local SoCal airports you commonly use for cross-countries if you like:
-  // { code: "CMA", name: "Camarillo" },
-  // { code: "SMX", name: "Santa Maria" },
-];
 
 // Replaced “PRICING” with how to actually book/fly with you at Ascent
 const TRAINING_AT_ASCENT = [
@@ -145,7 +138,8 @@ const TRAINING_AT_ASCENT = [
     title: "2. Aircraft & Scheduling",
     items: [
       "Book **aircraft** and **instructor** via Ascent’s *Flight Schedule Pro* system",
-      "Train in Ascent’s fleet (the largest uniform **Piper** fleet in California)",
+      "Schedule 3-5 lessons a week for the most efficient progress",
+      "For best availability book your lessons 2-3 weeks in advance",
       "Typical aircraft: *Piper Archer II/III*, *Warrior II/III*",
     ],
   },
@@ -169,7 +163,7 @@ const FAQS = [
   },
   {
     q: "Do you train zero-time students?",
-    a: "Yes. I work with pilots from **Day 1** — including *TSA/IACRA* setup, *medical* guidance, and getting you into a weekly training rhythm.",
+    a: "Yes. I work with pilots from **Day 1** — including *TSA/IACRA* setup, help setting up your *medical* appointment, and getting you into a weekly training rhythm.",
   },
   {
     q: "What should I study first?",
@@ -216,7 +210,7 @@ const RESOURCES = [
       { href: "https://www.fts.tsa.dhs.gov/home", label: "TSA FTSP — Non-US citizen process" },
       { href: "https://www.faasafety.gov/", label: "FAASafety.gov — WINGS Program" },
       { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
-      // optional: add Ascent site as a resource for policies/scheduling
+      { href: "https://courses.sportys.com/training/portal/demo/course/PRIVATE/testprep", label: "Sporty’s FREE Test Prep — FAA written test prep" },
       { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
     ],
   },
@@ -265,7 +259,7 @@ function Section({ id, title, intro, children, className = "", padding = "py-16"
 
 function Badge({ children }) {
   return (
-    <span className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium shadow-sm">
+    <span className="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-medium shadow-sm">
       {children}
     </span>
   );
@@ -274,8 +268,8 @@ function Badge({ children }) {
 function CTAButtons() {
   return (
     <div className="mt-8 flex flex-wrap gap-3">
-      <a href="#contact" className="px-5 py-3 rounded-xl shadow hover:shadow-md transition text-white bg-black">{PROFILE.heroCTA}</a>
-      <a href="#first-steps" className="px-5 py-3 rounded-xl shadow hover:shadow-md transition border">Start Learning</a>
+      <a href="#first-steps" className="px-5 py-3 rounded-xl shadow hover:shadow-md transition text-white bg-black">{PROFILE.heroCTA}</a>
+      <a href="#resources" className="px-5 py-3 rounded-xl shadow hover:shadow-md transition border">Start Learning</a>
     </div>
   );
 }
@@ -284,9 +278,9 @@ function Nav() {
   const [open, setOpen] = useState(false);
   const links = [
     ["About", "about"],
-    ["First Steps", "training-at-ascent"],
+    ["First Steps", "first-steps"],
     ["Training", "training"],
-    ["Pre-Solo Roadmap", "first-steps"],
+    ["Pre-Solo Roadmap", "roadmap"],
     ["Resources", "resources"],
     ["FAQ", "faq"],
     ["Contact", "contact"],
@@ -383,7 +377,15 @@ function Hero() {
               {PROFILE.ratings.map((r) => (
                 <Badge key={r}><RichText text={r} inline /></Badge>
               ))}
-              <Badge>{PROFILE.location}</Badge>
+              <a
+                href="https://www.iflyvny.com/pilot-information"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block"
+                aria-label="Van Nuys Airport pilot information (opens in new tab)"
+              >
+                <Badge><RichText text={PROFILE.location} inline /></Badge>
+              </a>
             </div>
             <CTAButtons />
           </div>
@@ -425,7 +427,7 @@ function ChecklistCard({ sectionKey, title, items }) {
 function FirstSteps() {
   return (
     <Section
-      id="first-steps"
+      id="roadmap"
       title="Your Pre‑Solo Roadmap"
       intro="Bring questions to our next lesson — we’ll overcome obstacles together."
     >
@@ -494,7 +496,7 @@ function Resources() {
 
 function TrainingAtAscent() {
   return (
-    <Section id="training-at-ascent" title="First Steps at Ascent" intro="Experience top-notch flight training.">
+    <Section id="first-steps" title="First Steps at Ascent" intro="Experience top-notch flight training.">
       <div className="grid md:grid-cols-3 gap-4">
         {TRAINING_AT_ASCENT.map((t) => (
           <div key={t.title} className="rounded-2xl border p-6 bg-white shadow-sm relative">
