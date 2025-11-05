@@ -5,8 +5,13 @@
 
 /* Prevent iOS text inflation on small screens and ensure Tailwind preflight behavior */
 html {
+	font-size: 16px; /* lock 1rem = 16px for consistency */
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+}
+
+body {
+	font-size: 1rem;
 }
 
 /* Example: smooth scrolling for anchor links (complements in-component behavior) */
