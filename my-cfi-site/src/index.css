@@ -3,5 +3,11 @@
 /* Keep CSS minimal and let Tailwind handle layout/responsiveness. */
 /* If you need custom globals, add them below without overriding Tailwind defaults. */
 
+/* Prevent iOS text inflation on small screens and ensure Tailwind preflight behavior */
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
 /* Example: smooth scrolling for anchor links (complements in-component behavior) */
 /* html { scroll-behavior: smooth; } */

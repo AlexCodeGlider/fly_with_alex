@@ -99,7 +99,7 @@ function RichText({ text, inline = false }) {
 const PROFILE = {
   name: "Alejandro Leda - CFI", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
-  tagline: "*GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR*",
+  tagline: "*FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR*",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
   email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
