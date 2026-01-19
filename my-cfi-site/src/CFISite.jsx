@@ -97,7 +97,7 @@ function RichText({ text, inline = false }) {
 
 // ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
 const PROFILE = {
-  name: "Alejandro Leda - CFI", // or your real name if you want it public
+  name: "Alejandro Leda - CFI/CFII", // or your real name if you want it public
   title: "Flight Instructor – Ascent Aviation Academy (VNY)",
   tagline: "*GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR*",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
@@ -109,15 +109,16 @@ const PROFILE = {
   benefits:
     "What you get with me at Ascent: a **clear training roadmap**, **consistent lesson debriefs**, and **real mentorship** toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, and the largest **standardized fleet** in California to supports your training pace.",
   ratings: [
-   // "CFI (Airplane)",
-   // "Commercial Pilot – Instrument Rated",
+    "CFI (Airplane)",
+    "CFII (Instrument Instructor)",
+    "Commercial Pilot – Instrument Rated",
     "Based at Ascent Aviation Academy",
   ],
 };
 
 const ABOUT_ME = `Aviation has been a lifelong passion of mine. From an early age, I was fascinated by the freedom of human flight. I’m that guy who knows (almost) every model of airplane ever made. But my aviation journey only began after a friend gifted me my first discovery flight in a glider. I was instantly hooked and started my primary training here in **California**, also flying in **France** and **Argentina**. I earned my first certificate, **Glider Private Pilot**, 15 years ago.
 
-In 2024, I decided to go after a career in aviation full-time and went to  **Ascent Aviation Academy** to pursue my airplane ratings. I completed my **Airplane Add On**, **Instrument**, **Commercial** and **Certified Flight Instructor (CFI)** certificates in under a year. This immersive experience deepened not only my technical proficiency but also my appreciation for the structured, safety-driven approach that Ascent embodies.
+In 2024, I decided to go after a career in aviation full-time and went to **Ascent Aviation Academy** to pursue my airplane ratings. I completed my **Airplane Add On**, **Instrument**, **Commercial**, and **Certified Flight Instructor (CFI)** certificates in under a year. This immersive experience deepened not only my technical proficiency but also my appreciation for the structured, safety-driven approach that Ascent embodies.
 
 I bring a **detail-oriented** and **procedural mindset** to every flight. Whether it’s a preflight briefing or a complex cross-country lesson, I emphasize understanding *why* each step matters. My students learn to think like pilots early on — developing **judgment**, **precision**, and **confidence** in real-world flying.
 
@@ -129,7 +130,7 @@ const TRAINING_AT_ASCENT = [
     title: "1. New to Ascent?",
     items: [
       "Call or visit Ascent Aviation Academy at Van Nuys (VNY)",
-      "Tell them you want to train with Alejandro (CFI)",
+      "Tell them you want to train with Alejandro (CFI/CFII)",
       "Complete school onboarding / student profile",
     ],
     footnote: "All billing, aircraft rental, and dispatch are handled by Ascent.",
@@ -172,6 +173,10 @@ const FAQS = [
   {
     q: "How fast can I solo?",
     a: "That depends on study habits, frequency (*2–3x/week* is ideal), and proficiency. Many students solo between **12–25 hours**. I’ll give you transparent milestones and we’ll review them often.",
+  },
+  {
+    q: "Do you train instrument students?",
+    a: "Yes! I’m a CFII and love instrument flying.",
   },
 ];
 
