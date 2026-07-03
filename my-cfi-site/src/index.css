@@ -1,7 +1,67 @@
 @import "tailwindcss";
 
-/* Keep CSS minimal and let Tailwind handle layout/responsiveness. */
-/* If you need custom globals, add them below without overriding Tailwind defaults. */
+/* ---------------------------------------------------------------------------
+   Design system — "Night Flight Deck"
+   Deep navy (night sky / instrument panel) + instrument-gold accents
+   + warm chart-paper light sections.
+   Type: Space Grotesk (display) · Inter (body) · IBM Plex Mono (flight data)
+--------------------------------------------------------------------------- */
+
+@theme {
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+		Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui,
+		-apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+		"Liberation Mono", monospace;
+
+	/* Night sky navy */
+	--color-night-600: #24466c;
+	--color-night-700: #1a3350;
+	--color-night-800: #122238;
+	--color-night-900: #0b1628;
+	--color-night-950: #060d18;
+
+	/* Sectional-chart paper */
+	--color-paper: #f6f4ee;
+
+	/* Instrument gold */
+	--color-gold-100: #fbf3e2;
+	--color-gold-200: #f7e4be;
+	--color-gold-300: #f0cd8b;
+	--color-gold-400: #e9b054;
+	--color-gold-500: #de9526;
+	--color-gold-600: #c47c15;
+	--color-gold-700: #9e6212;
+	--color-gold-800: #7f4f12;
+
+	--shadow-card: 0 1px 2px rgb(11 22 40 / 0.05),
+		0 12px 32px -12px rgb(11 22 40 / 0.16);
+	--shadow-lift: 0 2px 4px rgb(11 22 40 / 0.06),
+		0 24px 48px -16px rgb(11 22 40 / 0.24);
+}
+
+/* Faint "sectional chart" grid for light sections */
+@utility bg-chart {
+	background-image: linear-gradient(
+			to right,
+			rgb(11 22 40 / 0.045) 1px,
+			transparent 1px
+		),
+		linear-gradient(to bottom, rgb(11 22 40 / 0.045) 1px, transparent 1px);
+	background-size: 34px 34px;
+}
+
+/* Same grid, for dark sections */
+@utility bg-chart-dark {
+	background-image: linear-gradient(
+			to right,
+			rgb(255 255 255 / 0.035) 1px,
+			transparent 1px
+		),
+		linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+	background-size: 34px 34px;
+}
 
 /* Prevent iOS text inflation on small screens and ensure Tailwind preflight behavior */
 html {
@@ -10,9 +70,107 @@ html {
 	text-size-adjust: 100%;
 }
 
-body {
-	font-size: 1rem;
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
-/* Example: smooth scrolling for anchor links (complements in-component behavior) */
-/* html { scroll-behavior: smooth; } */
+body {
+	font-size: 1rem;
+	/* Navy behind everything so rubber-band overscroll matches nav & footer */
+	background-color: var(--color-night-950);
+}
+
+::selection {
+	background-color: var(--color-gold-300);
+	color: var(--color-night-950);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-gold-500);
+	outline-offset: 2px;
+}
+
+@layer components {
+	/* Custom checklist checkbox (gold when checked) */
+	.checkbox {
+		appearance: none;
+		-webkit-appearance: none;
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		margin-top: 0.15rem;
+		display: grid;
+		place-content: center;
+		cursor: pointer;
+		border: 1.5px solid rgb(11 22 40 / 0.3);
+		border-radius: 0.35rem;
+		background-color: #fff;
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+	}
+	.checkbox:hover {
+		border-color: var(--color-gold-600);
+	}
+	.checkbox::before {
+		content: "";
+		width: 0.62rem;
+		height: 0.62rem;
+		transform: scale(0);
+		transition: transform 0.12s ease-in-out;
+		clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+		background-color: var(--color-night-950);
+	}
+	.checkbox:checked {
+		background-color: var(--color-gold-400);
+		border-color: var(--color-gold-500);
+	}
+	.checkbox:checked::before {
+		transform: scale(1);
+	}
+	.checkbox:checked + label {
+		color: rgb(11 22 40 / 0.45);
+		text-decoration: line-through;
+		text-decoration-color: rgb(11 22 40 / 0.3);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.anim-rise {
+			animation: rise-in 0.7s cubic-bezier(0.22, 0.68, 0.32, 1) both;
+		}
+		.anim-delay-1 {
+			animation-delay: 0.1s;
+		}
+		.anim-delay-2 {
+			animation-delay: 0.22s;
+		}
+		.anim-delay-3 {
+			animation-delay: 0.34s;
+		}
+		.anim-fade-down {
+			animation: fade-down 0.25s ease-out both;
+		}
+	}
+}
+
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes fade-down {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
