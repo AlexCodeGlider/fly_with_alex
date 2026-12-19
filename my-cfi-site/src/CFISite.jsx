@@ -218,6 +218,7 @@ const RESOURCES = [
       { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
       { href: "https://courses.sportys.com/training/portal/demo/course/PRIVATE/testprep", label: "Sporty’s FREE Test Prep — FAA written test prep" },
       { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
+      { href: "https://glide.flywithalejandro.com/", label: "Engine-Out Glide Planner — See how far you can glide, with forecast winds" },
     ],
   },
   {
