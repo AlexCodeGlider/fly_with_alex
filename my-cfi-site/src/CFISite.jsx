@@ -218,7 +218,6 @@ const RESOURCES = [
       { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
       { href: "https://courses.sportys.com/training/portal/demo/course/PRIVATE/testprep", label: "Sporty’s FREE Test Prep — FAA written test prep" },
       { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
-      { href: "https://glide.flywithalejandro.com/", label: "Engine-Out Glide Planner — See how far you can glide, with forecast winds" },
     ],
   },
   {
@@ -771,6 +770,29 @@ function FirstSteps() {
   );
 }
 
+function GlidePlannerLink() {
+  return (
+    <a
+      href="https://glide.flywithalejandro.com/"
+      target="_blank"
+      rel="noreferrer"
+      className="group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-2xl bg-night-950 p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:p-8 md:flex-row md:items-center md:justify-between"
+    >
+      <span aria-hidden="true" className="absolute inset-0 bg-chart-dark" />
+      <span className="relative block max-w-2xl">
+        <span className="block font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">Engine-Out Glide Planner</span>
+        <span className="mt-2 block text-[15px] leading-relaxed text-white/70">
+          See how high you need to be to glide to the fields you choose, with forecast winds and terrain. Free, for pre-flight planning only.
+        </span>
+      </span>
+      <span className="relative inline-flex flex-none items-center gap-2.5 self-start rounded-full bg-gold-400 px-6 py-3.5 font-display text-[13px] font-semibold uppercase tracking-[0.14em] text-night-950 transition group-hover:bg-gold-300 md:self-auto">
+        Open planner
+        <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </a>
+  );
+}
+
 function Resources() {
   const [open, setOpen] = useState({ 0: true });
   return (
@@ -781,6 +803,7 @@ function Resources() {
       intro="Study smarter, not harder. Start with the FAA handbooks, then use video to reinforce."
       className="bg-white"
     >
+      <GlidePlannerLink />
       <div className="grid items-start gap-5 lg:grid-cols-3">
         {RESOURCES.map((grp, idx) => (
           <div key={grp.group} className="overflow-hidden rounded-2xl border border-night-900/10 bg-white shadow-card">
