@@ -770,23 +770,23 @@ function FirstSteps() {
   );
 }
 
-function GlidePlannerLink() {
+function FeaturedTool({ href, title, text, button }) {
   return (
     <a
-      href="https://glide.flywithalejandro.com/"
+      href={href}
       target="_blank"
       rel="noreferrer"
       className="group relative mb-8 flex flex-col gap-6 overflow-hidden rounded-2xl bg-night-950 p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:p-8 md:flex-row md:items-center md:justify-between"
     >
       <span aria-hidden="true" className="absolute inset-0 bg-chart-dark" />
       <span className="relative block max-w-2xl">
-        <span className="block font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">Engine-Out Glide Planner</span>
+        <span className="block font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{title}</span>
         <span className="mt-2 block text-[15px] leading-relaxed text-white/70">
-          See how high you need to be to glide to the fields you choose, with forecast winds and terrain. Free, for pre-flight planning only.
+          {text}
         </span>
       </span>
       <span className="relative inline-flex flex-none items-center gap-2.5 self-start rounded-full bg-gold-400 px-6 py-3.5 font-display text-[13px] font-semibold uppercase tracking-[0.14em] text-night-950 transition group-hover:bg-gold-300 md:self-auto">
-        Open planner
+        {button}
         <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </a>
@@ -803,7 +803,18 @@ function Resources() {
       intro="Study smarter, not harder. Start with the FAA handbooks, then use video to reinforce."
       className="bg-white"
     >
-      <GlidePlannerLink />
+      <FeaturedTool
+        href="https://glide.flywithalejandro.com/"
+        title="Engine-Out Glide Planner"
+        text="See how high you need to be to glide to the fields you choose, with forecast winds and terrain. Free, for pre-flight planning only."
+        button="Open planner"
+      />
+      <FeaturedTool
+        href="https://airspace.flywithalejandro.com/"
+        title="3D Airspace Trainer"
+        text="Fly through every class of airspace and see the rules change, day and night. Then test yourself with drills and checkride scenarios. Free, for study only."
+        button="Open trainer"
+      />
       <div className="grid items-start gap-5 lg:grid-cols-3">
         {RESOURCES.map((grp, idx) => (
           <div key={grp.group} className="overflow-hidden rounded-2xl border border-night-900/10 bg-white shadow-card">
