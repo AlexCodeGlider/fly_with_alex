@@ -9,18 +9,13 @@ const load = (k, d) => {
   try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; }
 };
 
-// Small helper to auto-link known phrases (e.g., Ascent, Gold Seal)
-const ASCENT_NAME = "Ascent Aviation Academy";
-const ASCENT_ABBR = "Ascent";
-const ASCENT_URL = "https://ascentaviationacademy.com/";
+// Small helper to auto-link known phrases (e.g., Gold Seal)
 const GOLD_SEAL_NAME = "Gold Seal Ground School";
 const GOLD_SEAL_URL = "https://groundschool.com/";
 
 function linkify(text) {
   if (text == null) return text;
   const links = [
-    { label: ASCENT_NAME, href: ASCENT_URL },
-    { label: ASCENT_ABBR, href: ASCENT_URL },
     { label: GOLD_SEAL_NAME, href: GOLD_SEAL_URL },
   ];
 
@@ -96,53 +91,49 @@ function RichText({ text, inline = false }) {
   );
 }
 
-// ---- Data (rebranded for CFI @ Ascent Aviation Academy) ----
+// ---- Data (CFI at Van Nuys Airport) ----
 const PROFILE = {
   name: "Alejandro Leda - CFI/CFII", // or your real name if you want it public
-  title: "Flight Instructor – Ascent Aviation Academy (VNY)",
+  title: "Flight Instructor – Van Nuys Airport (VNY)",
   tagline: "*GO FROM ZERO TO CFI IN AS LITTLE AS ONE YEAR*",
   location: "Van Nuys Airport (KVNY) – Los Angeles, CA",
   phone: "+1 (555) 555-0123", // optional: keep for student comms
-  email: "alex@yourdomain.com", // or route to your Ascent email if they give you one
-  heroCTA: "Train With Me at Ascent",
+  email: "alex@yourdomain.com",
+  heroCTA: "Train With Me",
   about:
-    "I’m a Certified Flight Instructor at **Ascent Aviation Academy** in Van Nuys (KVNY). I work with brand-new students, career-track pilots, and anyone who wants structured, FAA-compliant training inside an established Part 61 environment. This page is for my current and future students — so you can learn more about me, how to get on my schedule through Ascent, and access important resources.",
+    "I’m a Certified Flight Instructor at **Van Nuys Airport** (KVNY). I work with brand-new students, career-track pilots, and anyone who wants structured, FAA-compliant training. This page is for my current and future students — so you can learn more about me, how to get started, and access important resources.",
   benefits:
-    "What you get with me at Ascent: a **clear training roadmap**, **consistent lesson debriefs**, and **real mentorship** toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills. Because we train inside Ascent’s fleet and scheduling system, you get **properly maintained aircraft**, and the largest **standardized fleet** in California to supports your training pace.",
+    "What you get with me: a **clear training roadmap**, **consistent lesson debriefs**, and **real mentorship** toward your long-term goals — whether that’s the airlines, career CFI, or improving your pilot skills.",
   ratings: [
     "CFI (Airplane)",
     "CFII (Instrument Instructor)",
     "Commercial Pilot – Instrument Rated",
-    "Based at Ascent Aviation Academy",
   ],
 };
 
 const ABOUT_ME = `Aviation has been a lifelong passion of mine. From an early age, I was fascinated by the freedom of human flight. I’m that guy who knows (almost) every model of airplane ever made. But my aviation journey only began after a friend gifted me my first discovery flight in a glider. I was instantly hooked and started my primary training here in **California**, also flying in **France** and **Argentina**. I earned my first certificate, **Glider Private Pilot**, 15 years ago.
 
-In 2024, I decided to go after a career in aviation full-time and went to **Ascent Aviation Academy** to pursue my airplane ratings. I completed my **Airplane Add On**, **Instrument**, **Commercial**, and **Certified Flight Instructor (CFI)** certificates in under a year. This immersive experience deepened not only my technical proficiency but also my appreciation for the structured, safety-driven approach that Ascent embodies.
+In 2024, I decided to go after a career in aviation full-time and began full-time training to pursue my airplane ratings. I completed my **Airplane Add On**, **Instrument**, **Commercial**, and **Certified Flight Instructor (CFI)** certificates in under a year. This immersive experience deepened not only my technical proficiency but also my appreciation for a structured, safety-driven approach to flying.
 
 I bring a **detail-oriented** and **procedural mindset** to every flight. Whether it’s a preflight briefing or a complex cross-country lesson, I emphasize understanding *why* each step matters. My students learn to think like pilots early on — developing **judgment**, **precision**, and **confidence** in real-world flying.
 
 Above all, my goal as an instructor is to help each student achieve their aviation dreams in the most **efficient**, **effective**, and **enjoyable** way possible. I believe that learning to fly should be as rewarding as it is challenging, and I strive to make every lesson a blend of **professionalism**, **curiosity**, and **fun**.`;
 
-// Replaced “PRICING” with how to actually book/fly with you at Ascent
-const TRAINING_AT_ASCENT = [
+// How to get started and book lessons
+const GETTING_STARTED = [
   {
-    title: "1. New to Ascent?",
+    title: "1. New Student?",
     items: [
-      "Call or visit Ascent Aviation Academy at Van Nuys (VNY)",
-      "Tell them you want to train with Alejandro (CFI/CFII)",
-      "Complete school onboarding / student profile",
+      "Reach out to me at Van Nuys Airport (VNY)",
+      "Tell me about your experience and goals",
+      "We’ll plan your first lesson",
     ],
-    footnote: "All billing, aircraft rental, and dispatch are handled by Ascent.",
   },
   {
-    title: "2. Aircraft & Scheduling",
+    title: "2. Scheduling",
     items: [
-      "Book **aircraft** and **instructor** via Ascent’s *Flight Schedule Pro* system",
       "Schedule 3-5 lessons a week for the most efficient progress",
       "For best availability book your lessons 2-3 weeks in advance",
-      "Typical aircraft: *Piper Archer II/III*, *Warrior II/III*",
     ],
   },
   {
@@ -157,11 +148,10 @@ const TRAINING_AT_ASCENT = [
   },
 ];
 
-// Your FAQs can now reference Ascent instead of “my rates”
 const FAQS = [
   {
     q: "How do I get on your schedule?",
-    a: "Contact Ascent Aviation Academy at Van Nuys and **request to train with Alejandro**. Once you’re set up in the school’s *system*, you’ll be able to book me and an aircraft on the same platform.",
+    a: "Reach out to me at **Van Nuys Airport** and tell me about your goals. We’ll set up your first lesson and agree on a regular schedule from there.",
   },
   {
     q: "Do you train zero-time students?",
@@ -181,12 +171,11 @@ const FAQS = [
   },
 ];
 
-// Your first-steps checklist is still great — just branded to Ascent
 const FIRST_STEPS = [
   {
     title: "Admin & Eligibility",
     items: [
-      { id: "ascent-onboard", label: "Complete Ascent Academy onboarding" },
+      { id: "intro", label: "Meet to discuss your *training goals*" },
       { id: "tsa", label: "*TSA FTSP* (if non-US citizen)" },
       { id: "iacra", label: "Create *IACRA* account + Student Pilot application" },
       { id: "medical", label: "Schedule *Aviation Medical* (3rd or 2nd class)" },
@@ -202,7 +191,7 @@ const FIRST_STEPS = [
   {
     title: "Training Rhythm",
     items: [
-      { id: "schedule", label: "Book *2–3 lessons/week* in Ascent’s system" },
+      { id: "schedule", label: "Book *2–3 lessons/week*" },
     { id: "wings", label: <>Create <a href="https://www.faasafety.gov/" target="_blank" rel="noreferrer" className="underline">FAASafety</a> (*WINGS*) account</> },
     ],
   },
@@ -217,7 +206,6 @@ const RESOURCES = [
       { href: "https://www.faasafety.gov/", label: "FAASafety.gov — WINGS Program" },
       { href: "https://groundschool.com/", label: "Gold Seal Ground School — Online ground school" },
       { href: "https://courses.sportys.com/training/portal/demo/course/PRIVATE/testprep", label: "Sporty’s FREE Test Prep — FAA written test prep" },
-      { href: "https://ascentaviationacademy.com/", label: "Ascent Aviation Academy — School info & contact" },
     ],
   },
   {
@@ -238,9 +226,8 @@ const RESOURCES = [
   },
 ];
 
-// Slightly reworded to sound like your actual training flow at Ascent
 const TIMELINE = [
-  { phase: "Discovery @ Ascent", items: ["Intro/Discovery flight", "Training goals", "School onboarding"] },
+  { phase: "Discovery", items: ["Intro/Discovery flight", "Training goals", "Student paperwork"] },
   { phase: "Pre-Solo", items: ["Checklist & flows", "Pattern work", "Normal/crosswind landings", "Stalls & slow flight"] },
   { phase: "Solo", items: ["Local solo (per instructor approval)", "XC training", "Written test completed"] },
   { phase: "Checkride Prep", items: ["Mock oral", "ACS maneuvers to standard", "Practical test sign-off"] },
@@ -608,11 +595,11 @@ function WhyTrainWithMe() {
   );
 }
 
-function TrainingAtAscent() {
+function GettingStarted() {
   return (
-    <Section id="first-steps" kicker="03" title="First Steps at Ascent" intro="Experience top-notch flight training." className="bg-white">
+    <Section id="first-steps" kicker="03" title="First Steps" intro="Experience top-notch flight training." className="bg-white">
       <div className="grid items-stretch gap-5 md:grid-cols-3">
-        {TRAINING_AT_ASCENT.map((t) => {
+        {GETTING_STARTED.map((t) => {
           const parsed = t.title.match(/^(\d+)\.\s*(.*)$/);
           const num = parsed ? parsed[1].padStart(2, "0") : null;
           const heading = parsed ? parsed[2] : t.title;
@@ -711,7 +698,7 @@ function Training() {
 function ChecklistCard({ sectionKey, title, items }) {
   const [checks, setChecks] = useState(() => load(sectionKey, {}));
   useEffect(() => save(sectionKey, checks), [checks, sectionKey]);
-  const pct = Math.round((Object.values(checks).filter(Boolean).length / items.length) * 100) || 0;
+  const pct = Math.round((items.filter((it) => checks[it.id]).length / items.length) * 100) || 0;
   return (
     <div className="flex flex-col rounded-2xl border border-night-900/10 bg-white p-5 shadow-card">
       <div className="font-display text-base font-semibold tracking-tight text-night-900">{title}</div>
@@ -899,7 +886,7 @@ function Contact() {
       id="contact"
       kicker="08"
       title="Ready to fly?"
-      intro={"Contact Ascent Aviation Academy to book your first lesson with me."}
+      intro={"Find me at Van Nuys Airport to plan your first lesson."}
       tone="dark"
       align="center"
       titleClassName="text-4xl sm:text-6xl"
@@ -985,7 +972,7 @@ export default function CFISite() {
         <About />
         <WhyTrainWithMe />
       </div>
-      <TrainingAtAscent />
+      <GettingStarted />
       <Training />
       <FirstSteps />
       <Resources />

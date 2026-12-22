@@ -1,1 +1,1 @@
-export default 'Fly with Alejandro — CFI @ Ascent Aviation Academy (VNY)'
+export default 'Fly with Alejandro — CFI @ Van Nuys Airport (VNY)'
